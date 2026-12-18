@@ -21,6 +21,7 @@ When spun, the 2 top-facing LEDs (`r = 53.0 mm` & `r = 63.5 mm`) and 2 bottom-fa
 | `handle_remake.stl` / `handle_remake.step` | **Print ×4.** 52 × 14 mm ergonomic waisted toggle handle with recessed knot pocket and bell-mouthed cord entry |
 | `spinner_assembly_remake.step` | Combined 2-part B-Rep assembly (`Spinner_Disc_Bidirectional` + `Spinner_Cover_Option1_Vortex`) |
 | `build_disc.py`, `build_cover.py`, `build_handle.py`, `build_assembly.py` | Parametric Build123d source scripts (all dimensions in mm at top of each file) |
+| `circuit_schematic.png` | Electrical circuit schematic & physical ring wiring map |
 | `assembly_wiring_diagram.jpg` | Exploded assembly & bus-wiring diagram |
 | `cord_assembly_guide.jpg` | Step-by-step cord threading, knot, and spinning guide |
 
@@ -81,6 +82,7 @@ All STLs are exported in mm and already oriented flat on `Z = 0`—**do not rota
 
 ## 4. Electronics & Wiring
 
+![Electrical Circuit Schematic & Ring Wiring Map](circuit_schematic.png)
 ![Exploded Assembly & Wiring Diagram](assembly_wiring_diagram.jpg)
 
 ### Circuit Schematic
