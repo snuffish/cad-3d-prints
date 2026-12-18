@@ -188,12 +188,13 @@ def md_to_html(md_path: str) -> str:
   hr {{ border: none; border-top: 1px solid #dce2e8; margin: 12px 0; }}
   .img-pair {{
     display: flex;
+    align-items: flex-start;
     gap: 10px;
     justify-content: space-between;
     margin: 8px 0 10px 0;
     page-break-inside: avoid;
   }}
-  .img-pair img {{ width: 49%; border-radius: 6px; border: 1px solid #d2dae2; }}
+  .img-pair img {{ width: 49%; height: auto; border-radius: 6px; border: 1px solid #d2dae2; }}
   .img-wrap {{ text-align: center; margin: 8px 0 10px 0; page-break-inside: avoid; }}
   .diagram-tall {{ max-height: 165mm; width: auto; max-width: 100%; border-radius: 6px; border: 1px solid #d2dae2; }}
   .diagram-wide {{ width: 100%; max-width: 100%; border-radius: 6px; border: 1px solid #d2dae2; }}

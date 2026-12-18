@@ -83,6 +83,7 @@ All STLs are exported in mm and already oriented flat on `Z = 0`—**do not rota
 ## 4. Electronics & Wiring
 
 ![Electrical Circuit Schematic & Ring Wiring Map](circuit_schematic.png)
+
 ![Exploded Assembly & Wiring Diagram](assembly_wiring_diagram.jpg)
 
 ### Circuit Schematic
