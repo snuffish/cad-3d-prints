@@ -180,8 +180,9 @@ def md_to_html(md_path: str) -> str:
     border-collapse: collapse;
     margin: 8px 0 12px 0;
     font-size: 9pt;
-    page-break-inside: avoid;
   }}
+  thead {{ display: table-header-group; }}
+  tr {{ page-break-inside: avoid; }}
   th, td {{ border: 1px solid #d2dae2; padding: 5px 7px; text-align: left; vertical-align: top; }}
   th {{ background: #203044; color: #ffffff; font-weight: 600; }}
   tr:nth-child(even) td {{ background: #f8fafc; }}
@@ -196,7 +197,7 @@ def md_to_html(md_path: str) -> str:
   }}
   .img-pair img {{ width: 49%; height: auto; border-radius: 6px; border: 1px solid #d2dae2; }}
   .img-wrap {{ text-align: center; margin: 8px 0 10px 0; page-break-inside: avoid; }}
-  .diagram-tall {{ max-height: 165mm; width: auto; max-width: 100%; border-radius: 6px; border: 1px solid #d2dae2; }}
+  .diagram-tall {{ max-height: 135mm; width: auto; max-width: 100%; border-radius: 6px; border: 1px solid #d2dae2; }}
   .diagram-wide {{ width: 100%; max-width: 100%; border-radius: 6px; border: 1px solid #d2dae2; }}
   a {{ color: #2266aa; text-decoration: none; }}
 </style>
