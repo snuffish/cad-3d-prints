@@ -1,10 +1,10 @@
 import math
 from build123d import *
 
-# Option 2 + Option A (Bidirectional 2-Up, 2-Down): Bare CR2032 + 6 mm RGB LEDs
-DISC_OD = 118.0
-RIM_W = 26.5
-RIM_ID = DISC_OD - 2 * RIM_W  # 65.0 mm (r_in = 32.5)
+# Ø143.25 mm (matching 3 DOTS LED 3.stl radius/circumference) + CR2032 + 6 mm RGB LEDs (2-Up, 2-Down)
+DISC_OD = 143.25
+RIM_W = 26.625
+RIM_ID = DISC_OD - 2 * RIM_W  # 90.0 mm (r_in = 45.0)
 RIM_H = 7.4
 COVER_H = 3.4
 LIP_H = 0.8
@@ -16,21 +16,21 @@ HOLE_D = 3.0
 HOLE_OFF = 3.8
 
 SPOKE_N = 6
-SPOKE_H = 4.4
-SPOKE_W_END = 4.4
-SPOKE_W_MID = 2.8
+SPOKE_H = 4.6
+SPOKE_W_END = 4.8
+SPOKE_W_MID = 3.0
 SPOKE_SWEEP_DEG = 95.0
 
-# 0° & 180° point UP (41.0 & 51.0 mm); 90° & 270° point DOWN (41.0 & 51.0 mm)
+# 0° & 180° point UP (53.0 & 63.5 mm); 90° & 270° point DOWN (53.0 & 63.5 mm)
 MOD_ANGLES = (0.0, 90.0, 180.0, 270.0)
 LED_DIR = ("UP", "DOWN", "UP", "DOWN")
-LED_RADII = (41.0, 41.0, 51.0, 51.0)
+LED_RADII = (53.0, 53.0, 63.5, 63.5)
 
-CELL_R = 46.5
+CELL_R = 59.0
 CELL_D = 20.6
 CELL_H = 3.8
 PRY_NOTCH_R = 1.4
-LED_OFFSET_DEG = 20.0
+LED_OFFSET_DEG = 18.0
 LED_HOLE_D = 6.3
 LED_FLANGE_D = 7.4
 LED_FLANGE_H = 1.2
@@ -48,8 +48,7 @@ SW_RAISE = 1.0
 SW_PIN_FLOOR = 1.2
 SW_PIN_WELL = (7.4, 2.2)
 
-# Screws placed at 345°, 75°, 165°, 255° at r=37.5 mm (clear of cells, LEDs, and windows)
-SCREW_R = 37.5
+SCREW_R = 50.5
 SCREW_OFF_DEG = -15.0
 SCREW_CLEAR_D = 2.4
 SCREW_HEAD_D = 4.6
@@ -103,7 +102,7 @@ with BuildPart() as hub_bp:
 def spoke_pts():
     r_start = hub_r - 3.0
     r_end = rim_r_in + 3.0
-    n_pts = 36
+    n_pts = 40
     left_pts, right_pts = [], []
     for i in range(n_pts):
         t = i / (n_pts - 1)
@@ -121,7 +120,7 @@ def spoke_pts():
         ty /= t_len
         nx, ny = -ty, tx
 
-        flare = 1.4 * (math.exp(-t / 0.14) + math.exp(-(1.0 - t) / 0.14))
+        flare = 1.5 * (math.exp(-t / 0.14) + math.exp(-(1.0 - t) / 0.14))
         hw = 0.5 * (SPOKE_W_MID + (SPOKE_W_END - SPOKE_W_MID) * ((2.0 * t - 1.0) ** 2) + flare)
         cx, cy = r * math.cos(ang), r * math.sin(ang)
         left_pts.append((cx + hw * nx, cy + hw * ny))
@@ -219,5 +218,5 @@ with BuildPart() as disc_bp:
             Cone(bottom_radius=SCREW_HEAD_D / 2.0, top_radius=SCREW_CLEAR_D / 2.0, height=1.1, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
 
 part = disc_bp.part
-part.label = "Spinner_Disc_Bidirectional"
+part.label = "Spinner_Disc_143mm"
 part.color = Color(0.75, 0.14, 0.16)

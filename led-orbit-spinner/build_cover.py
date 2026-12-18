@@ -1,20 +1,20 @@
 import math
 from build123d import *
 
-# Option 1: Uniform 4-Quadrant Peek-Through / Frosted Vortex Windows
-DISC_OD = 118.0
-RIM_W = 26.5
-RIM_ID = DISC_OD - 2 * RIM_W  # 65.0 mm (r_in = 32.5)
+# Ø143.25 mm Option 1 Frosted Vortex Cover
+DISC_OD = 143.25
+RIM_W = 26.625
+RIM_ID = DISC_OD - 2 * RIM_W  # 90.0 mm (r_in = 45.0)
 COVER_H = 3.4
 LIP_H = 0.8
 LIP_W = 1.4
 LIP_CLEAR = 0.15
 
 MOD_ANGLES = (0.0, 90.0, 180.0, 270.0)
-TOP_LEDS = ((0.0, 41.0), (180.0, 51.0))
+TOP_LEDS = ((0.0, 53.0), (180.0, 63.5))
 
-CELL_R = 46.5
-LED_OFFSET_DEG = 20.0
+CELL_R = 59.0
+LED_OFFSET_DEG = 18.0
 LED_HOLE_D = 6.3
 LED_CRATER_D = 9.4
 LED_CRATER_H = 1.1
@@ -24,12 +24,12 @@ SW_BODY = (9.2, 4.2, 1.2)
 SW_SLOT_L = 5.0
 SW_SLOT_W = 2.2
 
-SCREW_R = 37.5
+SCREW_R = 50.5
 SCREW_OFF_DEG = -15.0
 SCREW_PILOT_D = 1.7
 SCREW_PILOT_DEPTH = 2.4
 
-WINDOW_FLOOR_H = 0.6         # 0.6 mm frosted diffuser floor
+WINDOW_FLOOR_H = 0.6
 
 rim_r_in = RIM_ID / 2.0
 rim_r_out = DISC_OD / 2.0
@@ -40,8 +40,7 @@ grv_r_out = lip_r_out + LIP_CLEAR
 grv_top_z = LIP_H + 0.15
 top_z = COVER_H
 
-def z_step_window_pts(ang_start_deg, ang_end_deg, r_inner=42.5, r_outer=50.5, half_w=2.8, n_pts=32):
-    """Uniform bold Z-stepped Vortex Window matching Option 1."""
+def z_step_window_pts(ang_start_deg, ang_end_deg, r_inner=55.0, r_outer=63.0, half_w=2.8, n_pts=32):
     left_pts, right_pts = [], []
     for i in range(n_pts):
         t = i / (n_pts - 1)
@@ -93,12 +92,11 @@ with BuildPart() as cover_bp:
         make_face()
     revolve(axis=Axis.Z)
 
-    # 4 uniform Z-stepped Vortex Windows in the 4 quadrants (54° each, 1 shortened to 40° to clear 45° switch)
     windows = (
-        (55.0, 96.0, 42.5, 50.5, 2.8),
-        (124.0, 178.0, 42.5, 50.5, 2.8),
-        (214.0, 268.0, 42.5, 50.5, 2.8),
-        (304.0, 358.0, 42.5, 50.5, 2.8),
+        (55.0, 96.0, 55.0, 63.0, 2.8),
+        (124.0, 178.0, 55.0, 63.0, 2.8),
+        (214.0, 268.0, 55.0, 63.0, 2.8),
+        (304.0, 358.0, 55.0, 63.0, 2.8),
     )
     for a_start, a_end, r_in, r_out, hw in windows:
         with BuildSketch(Plane.XY.offset(WINDOW_FLOOR_H)):
@@ -108,7 +106,6 @@ with BuildPart() as cover_bp:
             Polygon(*z_step_window_pts(a_start - 1.0, a_end + 1.0, r_in, r_out, hw + 0.55))
         extrude(amount=0.8, mode=Mode.SUBTRACT)
 
-    # Clean circular LED craters
     for ang_deg, lr in TOP_LEDS:
         la = math.radians(ang_deg + LED_OFFSET_DEG)
         lx, ly = lr * math.cos(la), lr * math.sin(la)
@@ -123,13 +120,11 @@ with BuildPart() as cover_bp:
                 mode=Mode.SUBTRACT,
             )
 
-    # Switch pocket recess underneath (45 deg)
     ar = math.radians(SW_ANGLE)
     sx, sy = CELL_R * math.cos(ar), CELL_R * math.sin(ar)
     with Locations(Pos(sx, sy, 0.0) * Rot(0, 0, SW_ANGLE + 90.0)):
         Box(SW_BODY[0], SW_BODY[1], SW_BODY[2], align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
 
-    # Stadium switch lever slot + chamfered bezel
     with BuildSketch(Plane.XY.offset(-0.2)):
         with Locations(Pos(sx, sy) * Rot(0, 0, SW_ANGLE + 90.0)):
             SlotOverall(SW_SLOT_L, SW_SLOT_W)
@@ -140,7 +135,6 @@ with BuildPart() as cover_bp:
             SlotOverall(SW_SLOT_L + 0.8, SW_SLOT_W + 0.8)
     extrude(amount=0.6, taper=-45.0, mode=Mode.SUBTRACT)
 
-    # Four M2 screw pilot holes from underneath
     for ang_deg in MOD_ANGLES:
         sa = math.radians(ang_deg + SCREW_OFF_DEG)
         px, py = SCREW_R * math.cos(sa), SCREW_R * math.sin(sa)
@@ -148,5 +142,5 @@ with BuildPart() as cover_bp:
             Cylinder(radius=SCREW_PILOT_D / 2.0, height=SCREW_PILOT_DEPTH, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
 
 part = cover_bp.part
-part.label = "Spinner_Cover_Option1_Vortex"
+part.label = "Spinner_Cover_143mm"
 part.color = Color(0.95, 0.93, 0.88)

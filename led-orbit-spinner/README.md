@@ -2,7 +2,7 @@
 
 A parametric **Build123d (OpenCASCADE B-Rep)** string whirligig ("buzzer") with **bidirectional 2-Up / 2-Down 6 mm flashing RGB LEDs**, **CR2032 coin cells**, a **single master slide switch**, and an **Option 1 Frosted Vortex Window** cover—engineered to be printed in **PETG on a Bambu Lab A1**.
 
-When spun, the 2 top-facing LEDs (`r = 41 mm` & `r = 51 mm`) and 2 bottom-facing LEDs (`r = 41 mm` & `r = 51 mm`) draw **two glowing RGB orbits on both sides**, while the `0.6 mm` frosted vortex windows diffuse the shifting colors across the rim.
+When spun, the 2 top-facing LEDs (`r = 53.0 mm` & `r = 63.5 mm`) and 2 bottom-facing LEDs (`r = 53.0 mm` & `r = 63.5 mm`) draw **two glowing RGB orbits on both sides**, while the `0.6 mm` frosted vortex windows diffuse the shifting colors across the rim.
 
 ![Hero Render](preview_option1_verify_hero.png)
 ![Top View](preview_option1_verify_top.png)
@@ -13,8 +13,8 @@ When spun, the 2 top-facing LEDs (`r = 41 mm` & `r = 51 mm`) and 2 bottom-facing
 
 | File | Purpose |
 |---|---|
-| `disc_remake.stl` / `disc_remake.step` | **Print ×1.** Ø118 × 8.2 mm disc: 6 Vortex spokes, 4-hole bell-mouthed hub, 4× CR2032 pockets with pry notches, 2-Up/2-Down 6 mm LED seats, bus channel, `45°` switch pocket, `225°` counterweight pocket, and registration lip |
-| `cover_remake.stl` / `cover_remake.step` | **Print ×1.** Ø118 × 3.4 mm cover ring: 4× Z-stepped frosted vortex windows (`0.6 mm` diffuser floors), 2× top LED craters, chamfered `45°` switch slot, M2 screw pilots, and matching registration groove |
+| `disc_remake.stl` / `disc_remake.step` | **Print ×1.** Ø143.25 × 8.2 mm disc (`r = 71.63 mm`, `C = 450.0 mm`): 6 Vortex spokes, 4-hole bell-mouthed hub, 4× CR2032 pockets with pry notches, 2-Up/2-Down 6 mm LED seats, bus channel, `45°` switch pocket, `225°` counterweight pocket, and registration lip |
+| `cover_remake.stl` / `cover_remake.step` | **Print ×1.** Ø143.25 × 3.4 mm cover ring: 4× Z-stepped frosted vortex windows (`0.6 mm` diffuser floors), 2× top LED craters, chamfered `45°` switch slot, M2 screw pilots, and matching registration groove |
 | `handle_remake.stl` / `handle_remake.step` | **Print ×4.** 52 × 14 mm ergonomic waisted toggle handle with recessed knot pocket and bell-mouthed cord entry |
 | `spinner_assembly_remake.step` | Combined 2-part B-Rep assembly (`Spinner_Disc_Bidirectional` + `Spinner_Cover_Option1_Vortex`) |
 | `build_disc.py`, `build_cover.py`, `build_handle.py`, `build_assembly.py` | Parametric Build123d source scripts (all dimensions in mm at top of each file) |
@@ -26,7 +26,7 @@ When spun, the 2 top-facing LEDs (`r = 41 mm` & `r = 51 mm`) and 2 bottom-facing
 ## 2. Bill of Materials (Everything Needed)
 
 ### Filament
-* **PETG** (~`85–95 g` total across all 3 plates):
+* **PETG** (~`120–130 g` total across all 3 plates):
   * **Disc (`disc_remake.stl`):** Bambu PETG HF (Red or any bold opaque color)
   * **Cover (`cover_remake.stl`):** **Bambu PETG Translucent (Clear / Natural)** or **White PETG HF** — translucent/white PETG turns the `0.6 mm` Vortex Window floors into glowing neon diffusers
   * **Handles (`handle_remake.stl` × 4):** Bambu PETG HF (Brown, Charcoal, or matching accent)
@@ -53,7 +53,7 @@ When spun, the 2 top-facing LEDs (`r = 41 mm` & `r = 51 mm`) and 2 bottom-facing
 ### Essential PETG Preparation
 1. **Dry your PETG** before printing (`65 °C` for `6–8 hours` if not freshly opened) to prevent stringing inside the `Ø1.7 mm` screw pilots and `Ø3.0 mm` cord holes.
 2. **Apply a thin layer of glue stick** onto the **Textured PEI Plate**. PETG can bond *too* aggressively to bare PEI; glue acts as a clean release agent.
-3. **Cool before removing:** Let the bed cool **below `40 °C`** before flexing parts off so the `Ø118 mm` disc and cover stay dead-flat.
+3. **Cool before removing:** Let the bed cool **below `40 °C`** before flexing parts off so the `Ø143.25 mm` disc and cover stay dead-flat.
 4. **Print `disc_remake.stl` first** and test-fit a CR2032 cell, a 6 mm LED, the SS12D00 switch, and an M2×8 screw. If holes feel snug due to PETG die-swell, set **Quality › X-Y hole compensation = `0.1 mm`** in Bambu Studio.
 
 ### Bambu Studio Slicer Settings (`Bambu Lab A1 0.4 nozzle` · `Textured PEI Plate`)
@@ -75,19 +75,19 @@ All STLs are exported in mm and already oriented flat on `Z = 0`—**do not rota
 
 ### Circuit Schematic
 ```text
-CR2032 1 (+) ── LED 1 (UP,   0°,   r=41 mm) ──┐
-CR2032 2 (+) ── LED 2 (DOWN, 90°,  r=41 mm) ──┤
-CR2032 3 (+) ── LED 3 (UP,   180°, r=51 mm) ──┼── Bus A (cathodes) ── Switch ── Bus B ──┬── all 4× CR2032 (−)
-CR2032 4 (+) ── LED 4 (DOWN, 270°, r=51 mm) ──┘                                         └── (copper tape pads)
+CR2032 1 (+) ── LED 1 (UP,   0°,   r=53.0 mm) ──┐
+CR2032 2 (+) ── LED 2 (DOWN, 90°,  r=53.0 mm) ──┤
+CR2032 3 (+) ── LED 3 (UP,   180°, r=63.5 mm) ──┼── Bus A (cathodes) ── Switch ── Bus B ──┬── all 4× CR2032 (−)
+CR2032 4 (+) ── LED 4 (DOWN, 270°, r=63.5 mm) ──┘                                         └── (copper tape pads)
 ```
 Each cell drives only its own LED so cells never charge each other, and the switch breaks the shared negative return path. Because each flashing RGB LED has its own internal IC, the 4 LEDs naturally drift out of phase into a shifting RGB spiral.
 
 ### Wiring Steps
-1. **Lay Bus A & Bus B:** Run two **30 AWG insulated wires** around the `3.0 mm` circular bus channel (`r = 46.5 mm`, dipping under all 4 cell pockets). Start and end both wires at the **`45°` switch pocket**.
+1. **Lay Bus A & Bus B:** Run two **30 AWG insulated wires** around the `3.0 mm` circular bus channel (`r = 59.0 mm`, dipping under all 4 cell pockets). Start and end both wires at the **`45°` switch pocket**.
 2. **Copper Tape `−` Pads:** At each of the 4 cell pockets, strip a short spot on **Bus B** (keep **Bus A** insulated underneath). Stick a `~10 × 10 mm` square of **copper foil tape** onto the pocket floor and solder the stripped Bus B spot flat onto the copper tape.
 3. **Seat the 4× 6 mm Flashing RGB LEDs (2 Up, 2 Down):**
-   * **Top-Facing (`0°` at `r = 41.0 mm` & `180°` at `r = 51.0 mm`):** Drop **dome-up** into the top flange seats (`Ø7.4 mm`).
-   * **Bottom-Facing (`90°` at `r = 41.0 mm` & `270°` at `r = 51.0 mm`):** Drop **upside-down (dome-down)** from the top of the disc until the flange rests on the internal `Z = 2.2 mm` shelf and the dome sits inside the bottom crater.
+   * **Top-Facing (`0°` at `r = 53.0 mm` & `180°` at `r = 63.5 mm`):** Drop **dome-up** into the top flange seats (`Ø7.4 mm`).
+   * **Bottom-Facing (`90°` at `r = 53.0 mm` & `270°` at `r = 63.5 mm`):** Drop **upside-down (dome-down)** from the top of the disc until the flange rests on the internal `Z = 2.2 mm` shelf and the dome sits inside the bottom crater.
    * **For all 4 LEDs:** Bend the **long leg (`+` anode)** along the wide `2.4 mm` channel so it lies across the top of its cell pocket. Route the **short leg (`−` cathode)** down the narrow `1.4 mm` slot and solder it to a stripped spot on **Bus A** (never touching the cell).
 4. **Install the Switch (`45°`):** Trim the SS12D00 pins to `~2 mm`. Solder **Bus A** to the **center pin** and **Bus B** to **one outer pin**. Press the switch into the `45°` pocket with the lever pointing up.
 5. **Insert Cells & Test:** Drop all 4 CR2032 cells **`+` side UP** into the `20.6 mm` pockets so each LED's long `+` leg rests on top of its cell. Flip the switch to verify all 4 RGB LEDs flash (2 on top, 2 on bottom). *(Use the semi-circular **pry notch** on the edge of each pocket to pop a cell out later.)*
