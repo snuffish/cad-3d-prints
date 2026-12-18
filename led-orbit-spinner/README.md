@@ -27,28 +27,24 @@ When spun, the 2 top-facing LEDs (`r = 53.0 mm` & `r = 63.5 mm`) and 2 bottom-fa
 
 ---
 
-## 2. Bill of Materials (Everything Needed)
+## 2. Bill of Materials (BOM)
 
-### Filament
-* **PETG** (~`120–130 g` total across all 3 plates):
-  * **Disc (`disc_remake.stl`):** Bambu PETG HF (Red or any bold opaque color)
-  * **Cover (`cover_remake.stl`):** **Bambu PETG Translucent (Clear / Natural)** or **White PETG HF** — translucent/white PETG turns the `0.6 mm` Vortex Window floors into glowing neon diffusers
-  * **Handles (`handle_remake.stl` × 4):** Bambu PETG HF (Brown, Charcoal, or matching accent)
-
-### Electronics & Hardware
-* **4× CR2032** 3V lithium coin cells (`20.0 × 3.2 mm`)
-* **4× 6 mm Flashing RGB LEDs** (~3.0–3.2 V, built-in color-cycling IC)
-* **1× SS12D00** mini slide switch (`4 mm` lever; body pocket `9.0 × 4.0 × 3.8 mm`)
-* **4× M2×8** self-tapping screws (driven in from underneath; stop `1.0 mm` safely below cover top)
-* **Copper foil tape** (`~10 × 10 mm` square per cell pocket)
-* **30 AWG thin insulated wire** (wire-wrap wire, ~`1 m` total for Bus A & Bus B)
-* **2× ~1.2 m (120 cm)** braided nylon or kite cord (`1.0–1.5 mm` diameter; use `0.9–1.0 m` for a younger child)
-* **Counterweight** for the `225°` pocket (small M3 nut, solder blob, or hot glue matching the switch weight, `~0.5–0.8 g`)
-
-### Tools
-* Soldering iron + rosin-core solder, wire strippers, flush cutters
-* Tweezers / small screwdriver (PH0 / PH1 for M2 screws)
-* Glue stick or Bambu Liquid Glue (for PETG bed release on Textured PEI)
+| Category | Item | Qty | Spec / Size | Notes |
+|---|---|---:|---|---|
+| **Filament** | Bambu PETG HF (Disc) | `~70 g` | `1.75 mm` (Red or bold opaque) | `disc_remake_A1_PETG.gcode.3mf` (`69.53 g` est.) |
+| **Filament** | Bambu PETG Translucent (or White PETG HF) | `~27 g` | `1.75 mm` (Clear / Natural / White) | `cover_remake_A1_PETG.gcode.3mf` (`27.08 g` est.); diffuses `0.6 mm` windows |
+| **Filament** | Bambu PETG HF (Handles) | `~18 g` | `1.75 mm` (Charcoal / Brown / Accent) | `handles_x4_A1_PETG.gcode.3mf` (`17.29 g` est. for 4×) |
+| **Electronics** | CR2032 3V lithium coin cells | **4** | `20.0 × 3.2 mm` | Seated `+` side UP (`~12.0 g` total) |
+| **Electronics** | 6 mm Flashing RGB LEDs | **4** | `~3.0–3.2 V`, built-in RGB IC | 2× UP (`0°, 180°`) + 2× DOWN (`90°, 270°`) |
+| **Electronics** | SS12D00 mini slide switch | **1** | `4 mm` lever (`9.0 × 4.0 × 3.8 mm` body) | Master power switch at `45°` |
+| **Wiring** | Copper foil tape | **4 pads** | `~10 × 10 mm` squares (conductive adhesive) | `−` contact pads on each CR2032 pocket floor |
+| **Wiring** | 30 AWG insulated wire | `~1 m` | Thin wire-wrap wire (2 colors recommended) | Bus A (LED `−` cathodes) & Bus B (cell `−` pads) |
+| **Hardware** | M2×8 self-tapping screws | **4** | `M2 × 8 mm` pan/button head | Driven from underneath (`345°, 75°, 165°, 255°`) |
+| **Hardware** | Counterweight | **1** | `~0.5–0.8 g` (M3 nut, solder, or hot glue) | Placed in `225°` pocket opposite `45°` switch |
+| **Cords** | Braided nylon or kite cord | **2** | `~1.2 m (120 cm)` each, `Ø1.0–1.5 mm` | 1× Left Loop + 1× Right Loop (`0.9–1.0 m` for young kids) |
+| **Tools** | Soldering iron + rosin-core solder | **1** | Fine tip + wire strippers & flush cutters | For Bus A / Bus B, LED `−` legs, and switch pins |
+| **Tools** | PH0 / PH1 screwdriver & tweezers | **1** | Small precision driver | For M2×8 screws and bending LED legs |
+| **Tools** | Glue stick or Bambu Liquid Glue | **1** | PVA bed-release glue | **Required** for PETG on High Temp / Textured PEI |
 
 ---
 
