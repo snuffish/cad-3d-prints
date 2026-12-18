@@ -13,6 +13,9 @@ When spun, the 2 top-facing LEDs (`r = 53.0 mm` & `r = 63.5 mm`) and 2 bottom-fa
 
 | File | Purpose |
 |---|---|
+| `disc_remake_A1_PETG.gcode.3mf` | **Print directly on Bambu Lab A1.** Pre-sliced PETG HF plate (`0.20mm Strength`, 6 walls, 40% gyroid, Textured PEI, ~`2h 35m`, `69.5 g`) |
+| `cover_remake_A1_PETG.gcode.3mf` | **Print directly on Bambu Lab A1.** Pre-sliced PETG Translucent plate (`0.12mm Fine`, 4 walls, 40% gyroid, Textured PEI, ~`1h 38m`, `27.1 g`) |
+| `handles_x4_A1_PETG.gcode.3mf` | **Print directly on Bambu Lab A1.** Pre-sliced 4× handle plate in PETG HF (`0.12mm Fine`, 4 walls, 25% gyroid, Textured PEI, ~`57m`, `17.3 g`) |
 | `disc_remake.stl` / `disc_remake.step` | **Print ×1.** Ø143.25 × 8.2 mm disc (`r = 71.63 mm`, `C = 450.0 mm`): 6 Vortex spokes, 4-hole bell-mouthed hub, 4× CR2032 pockets with pry notches, 2-Up/2-Down 6 mm LED seats, bus channel, `45°` switch pocket, `225°` counterweight pocket, and registration lip |
 | `cover_remake.stl` / `cover_remake.step` | **Print ×1.** Ø143.25 × 3.4 mm cover ring: 4× Z-stepped frosted vortex windows (`0.6 mm` diffuser floors), 2× top LED craters, chamfered `45°` switch slot, M2 screw pilots, and matching registration groove |
 | `handle_remake.stl` / `handle_remake.step` | **Print ×4.** 52 × 14 mm ergonomic waisted toggle handle with recessed knot pocket and bell-mouthed cord entry |
@@ -55,6 +58,13 @@ When spun, the 2 top-facing LEDs (`r = 53.0 mm` & `r = 63.5 mm`) and 2 bottom-fa
 2. **Apply a thin layer of glue stick** onto the **Textured PEI Plate**. PETG can bond *too* aggressively to bare PEI; glue acts as a clean release agent.
 3. **Cool before removing:** Let the bed cool **below `40 °C`** before flexing parts off so the `Ø143.25 mm` disc and cover stay dead-flat.
 4. **Print `disc_remake.stl` first** and test-fit a CR2032 cell, a 6 mm LED, the SS12D00 switch, and an M2×8 screw. If holes feel snug due to PETG die-swell, set **Quality › X-Y hole compensation = `0.1 mm`** in Bambu Studio.
+
+### Ready-to-Print Bambu Lab `.gcode.3mf` Files
+All three plates are pre-configured and pre-sliced for **Bambu Lab A1 (0.4 mm nozzle · Textured PEI Plate · PETG)**—send them straight to your printer via Bambu Studio, Bambu Handy, or microSD card:
+
+* `disc_remake_A1_PETG.gcode.3mf` — ~`2h 35m`, `69.53 g` (`Bambu PETG HF`)
+* `cover_remake_A1_PETG.gcode.3mf` — ~`1h 38m`, `27.08 g` (`Bambu PETG Translucent`)
+* `handles_x4_A1_PETG.gcode.3mf` — ~`57m`, `17.29 g` (`Bambu PETG HF`, all 4 handles arranged)
 
 ### Bambu Studio Slicer Settings (`Bambu Lab A1 0.4 nozzle` · `Textured PEI Plate`)
 All STLs are exported in mm and already oriented flat on `Z = 0`—**do not rotate them** and **leave Supports OFF**.
