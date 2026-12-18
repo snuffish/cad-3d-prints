@@ -4,7 +4,7 @@ from build123d import *
 HANDLE_LEN = 52.0
 HANDLE_R_END = 7.0
 HANDLE_R_WAIST = 6.2
-HANDLE_FLAT_Z = 4.6      # wider flat print-bed base so underside is <= 45 deg overhang
+HANDLE_FLAT_Z = 4.6
 HOLE_D = 4.2
 KNOT_D = 7.4
 KNOT_DEPTH = 3.8
@@ -39,9 +39,9 @@ with BuildPart() as handle_bp:
     with Locations((0.0, 0.0, -10.0)):
         Box(HANDLE_LEN + 4.0, HANDLE_R_END * 3.0, 10.0, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
 
-    with Locations((0.0, 0.0, 0.0)):
-        Cylinder(radius=HOLE_D / 2.0, height=HANDLE_FLAT_Z + HANDLE_R_END + 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
-        Cone(bottom_radius=HOLE_D / 2.0 + 1.2, top_radius=HOLE_D / 2.0, height=1.3, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
+    with Locations((0.0, 0.0, -0.2)):
+        Cylinder(radius=HOLE_D / 2.0, height=HANDLE_FLAT_Z + HANDLE_R_END + 2.5, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
+        Cone(bottom_radius=HOLE_D / 2.0 + 1.4, top_radius=HOLE_D / 2.0, height=1.5, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
 
     top_z = HANDLE_FLAT_Z + HANDLE_R_WAIST
     with Locations((0.0, 0.0, top_z - KNOT_DEPTH)):

@@ -33,3 +33,12 @@ Never declare a geometry or visual change complete without running both gates:
 - **Exact Mechanical / Threading / Pinout Diagrams:** Use **programmatic vector scripts** (Python Pillow / SVG) so numbered steps, pointer lines, and strand/pin counts are exact.
 - **Exploded / Conceptual Illustrations:** Use `image-generator` only for conceptual mood boards or high-level exploded illustrations, and verify every detail visually with `read_file`.
 - **PDF Manual Generation:** Run `python3 tools/md_to_pdf.py <project>/README.md <project>/<Name>_Manual.pdf` (uses Chrome headless `--print-to-pdf` with A4 print styling and `7.0pt` monospace blocks so ASCII schematics do not clip).
+
+## 5. Verified Hardware & PETG Clearances
+Reuse these proven dimensions (mm) across future builds unless a part datasheet differs:
+- **CR2032 Coin Cell (`20.0 × 3.2`):** Pocket `Ø20.6 × 3.8` (`+` copper tape + anode leg clearance), pry notch `R1.4`.
+- **6 mm Flashing RGB LED:** Bore `Ø6.3`, flange seat `Ø7.4 × 1.2`, crater `Ø9.0–9.4 × 1.0`.
+- **SS12D00 Mini Slide Switch (4 mm lever):** Body pocket `9.0 × 4.0 × 3.8`, pin well `7.4 × 2.2`, cover slot `5.0 × 2.2`.
+- **M2 Self-Tapping Screw:** Clearance bore `Ø2.4`, head recess `Ø4.6 × 1.6` (with 45° self-supporting cone), thread pilot `Ø1.7`.
+- **PETG Fit & Diffusers:** Snap/registration lip clearance `0.15`, frosted light-diffuser floor `0.6`, cord holes `Ø3.0` (hub) / `Ø4.2` (handle, passes cord twice).
+
