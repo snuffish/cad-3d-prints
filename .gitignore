@@ -1,5 +1,10 @@
 .DS_Store
 __pycache__/
 *.pyc
+*.blend
 *.blend1
 *.tmp
+*_views.png
+*_section*
+*_solid_*
+*.svg
