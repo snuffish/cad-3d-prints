@@ -92,7 +92,10 @@ def md_to_html(md_path: str) -> str:
         if m_h:
             close_lists()
             lvl = len(m_h.group(1))
-            body.append(f"<h{lvl}>{inline_fmt(m_h.group(2))}</h{lvl}>")
+            raw_h = m_h.group(2)
+            slug = re.sub(r"[^a-z0-9\s-]", "", raw_h.replace("`", "").lower()).strip()
+            slug = re.sub(r"\s+", "-", slug)
+            body.append(f'<h{lvl} id="{slug}">{inline_fmt(raw_h)}</h{lvl}>')
             i += 1
             continue
 

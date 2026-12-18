@@ -7,6 +7,14 @@ When spun, the 2 top-facing LEDs (`r = 53.0 mm` & `r = 63.5 mm`) and 2 bottom-fa
 ![Hero Render](preview_option1_verify_hero.png)
 ![Top View](preview_option1_verify_top.png)
 
+## Table of Contents
+1. [Project Files](#1-project-files)
+2. [Bill of Materials (BOM)](#2-bill-of-materials-bom)
+3. [Printing on a Bambu Lab A1 (PETG)](#3-printing-on-a-bambu-lab-a1-petg)
+4. [Electronics & Wiring](#4-electronics--wiring)
+5. [Final Mechanical & Cord Assembly](#5-final-mechanical--cord-assembly)
+6. [Parametric Tuning (Optional)](#6-parametric-tuning-optional)
+
 ---
 
 ## 1. Project Files
