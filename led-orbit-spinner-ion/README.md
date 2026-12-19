@@ -23,6 +23,7 @@ Three straight-flanked faceted diamond pods (`90°`, `210°`, `330°`) surround 
 | `spinner_assembly_ion.step` | Combined 2-part B-Rep assembly (`Ø143.25 × 11.60 mm`, verified `0` collisions, mechanically connected, **`0.000 mm` COM radial offset**) |
 | `build_shell_bottom.py`, `build_shell_top.py`, `build_handle.py`, `build_assembly.py` | Parametric Build123d source scripts (all dimensions in mm at top of each script) |
 | `circuit_wiring_map.png` | Ground-up wire-free 3-pod circuit schematic & physical bottom-shell cavity map |
+| `cord_rigging_guide.png` | Step-by-step visual guide for threading both 2-handle GloFX orbit leashes (Option A) and 4-handle buzzing loops (Option B) through the 4 hub holes and T2 handles |
 | `visual_comparison.png` | Orientation-matched visual verification gate comparing reference photos vs. final Blender renders |
 | `preview_ion_exploded.png`, `preview_ion_bottom.png` | Blender Cycles exploded 50/50 clamshell & underside fastener views |
 
@@ -93,16 +94,24 @@ Open any `.gcode.3mf` directly in Bambu Studio / Bambu Handy and send to the A1 
 3. **Wire Each Self-Contained Pod (×3):** Trim the `SS12D00` pins to `~2 mm`. Solder one `18 mm` 30 AWG wire from **Pin 3 (outer)** to the CR2032 pocket's copper tape `−` pad, routing it down the perpendicular wire groove. Drop a `6 mm` (or `5 mm`) RGB LED horizontally into the split radial cradle (`flange at r = 61.8 mm`, dome tip resting `1.0 mm` safely inside the `Ø143.25 mm` rim U-notch). Solder the **short `−` leg** directly to **Pin 2 (center)** of the `SS12D00` and seat the switch sideways in the `+v` cheek pocket (lever projecting `1.8 mm` into the open window).
 4. **Route the Uncut `+` Anode Leg:** Leave the LED's **long `+` leg** uncut and bend it straight back across the center of the CR2032 pocket (`r = 37.5 mm`).
 5. **Drop Cells & Test Phase Stagger:** Place `3× CR2032` cells **`+` side UP** underneath each bent `+` leg and press gently to verify each pod lights cleanly when its side switch is flipped ON. Flip the 3 Slow-Flashing RGB switches `~1 s` apart to see them cycle **out of phase**!
-6. **Close the 50/50 Clamshell:** Align the 3 pod neck pins and 3 castellated outer rim locks (`30°`, `150°`, `270°`), press `shell_top_ion.stl` straight down (its integrated **X-Clip ribs** automatically clamp every `+` anode leg flat onto its CR2032!), tighten the central **M3×10** screw, and snug the **3× underside M2×8** screws until flush.
+6. **Close the 50/50 Clamshell:** Align the 3 pod neck pins and 3 castellated outer rim locks (`30°`, `150°`, `270°`), press `shell_top_ion.stl` straight down (its three **`+`-shaped X-Clip ribs** protrude `0.40 mm` into each cell bay to clamp every uncut `+` anode leg flat onto its CR2032 top face with zero rattle or flicker, while acting as visual `+`-side-UP polarity markers!), tighten the central **M3×10** screw, and snug the **3× underside M2×8** screws until flush.
 
 ---
 
 ## 5. Dual Cord Rigging (T2 Handles · 2-Handle OR 4-Handle)
 
-The 4 chamfered `Ø3.2 mm` hub holes (`r = 9.5 mm`) natively support both styles:
+![Cord & T2 Torpedo Handle Rigging Guide](cord_rigging_guide.png)
 
-1. **Option A — Classic GloFX 2-Handle Orbit (`2× handle_t2_ion.stl`):** Take `2× ~1.2 m` (`2 mm` satin or braided) cords. Fold each cord in half, pass the loop through **2 opposing hub holes** (e.g., top + bottom holes for Left leash; left + right holes for Right leash), girth-hitch the free loop neatly around the central waist groove of one T2 Torpedo Handle (or feed through the `Ø4.2 mm` bore and tie inside the `Ø6.8 mm` knot pocket), and verify equal lengths so the orbit stays centered.
-2. **Option B — 4-Handle Buzzing Mode (`4× handle_t2_ion.stl`):** For each of the `2× ~1.2 m` cords, tie **one overhand stopper knot right at the midpoint**, seat it inside the bottom handle's `Ø6.8 mm` pocket, pass one strand through each of the 2 left (or 2 right) hub holes, feed both ends into the top handle, equalize lengths, and tie one knot inside the top handle's pocket.
+The 4 compass-arranged `Ø3.2 mm` chamfered hub holes (`0°`, `90°`, `180°`, `270°` at `r = 9.5 mm` — `19 mm` opposing span) natively support both rigging styles:
+
+### Option A — Classic GloFX 2-Handle Orbit (`2× handle_t2_ion.stl`, Recommended First Build)
+Use `2× ~1.0–1.2 m` (`2 mm` satin or braided) cords — one **Blue (Left Leash)** and one **Orange (Right Leash)**:
+1. **Left Leash (Blue):** Starting on the **Top Face** (M3 screw side), push one end of the Blue cord down through the **`TOP (90°)`** hole, bridge flat across the **Bottom Face** (over the flush M3 hex nut), and push it back up through **`BOT (270°)`**. Pull until both Blue tails exiting the Top Face are equal length (`~45–55 cm`). The U-bridge on the Bottom Face physically locks the leash so it can never pull through.
+2. **Flip & Right Leash (Orange):** Flip the disc to the **Bottom Face**, push one end of the Orange cord down through **`LEFT (180°)`**, bridge flat across the **Top Face** (over the flush M3 screw head), and push it back up through **`RIGHT (0°)`**. Pull both Orange tails equal to the Blue leash (`0.0 mm` wobble, coaxial `19 mm` torque arm).
+3. **Attach `2×` T2 Torpedo Handles:** **Method 1 (Recommended — Zero-Slip):** Push both ends of each leash up through the **`Ø4.2 mm` center bore** from the flat `Z = 0` chamfered side, match left & right lengths precisely, tie one bulky double-overhand or figure-8 stopper knot tucked flush inside the top **`Ø6.8 mm` pocket**, trim to `~5 mm`, and lightly melt the tips. **Method 2 (Quick-Swap):** Tie each leash's two ends into a closed loop and **girth-hitch (lark's head)** the loop around the **`9.2 mm` central waist groove** for 3-second handle swaps.
+
+### Option B — 4-Handle Buzzing Mode (`4× handle_t2_ion.stl`)
+For each of the `2× ~1.2 m` cords, fold in half and tie **one overhand stopper knot right at the midpoint**, seat it inside one handle's `Ø6.8 mm` pocket, pass both strands straight through **2 adjacent hub holes** (`TOP 90° + LEFT 180°` for Loop 1; `RIGHT 0° + BOT 270°` for Loop 2), feed both ends into the opposite handle, equalize lengths, and tie one knot inside its `Ø6.8 mm` pocket. Hold **2 handles per hand** (1 from each loop).
 
 ---
 
