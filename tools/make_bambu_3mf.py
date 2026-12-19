@@ -21,18 +21,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-BAMBU_STUDIO_BIN = Path(
-    "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio"
-)
-BBL_PROFILES_DIR = Path(
-    "/Applications/BambuStudio.app/Contents/Resources/profiles/BBL"
-)
+
+def _detect_bambu_paths() -> tuple[Path, Path]:
+    mac_bin = Path("/Applications/BambuStudio.app/Contents/MacOS/BambuStudio")
+    mac_prof = Path("/Applications/BambuStudio.app/Contents/Resources/profiles/BBL")
+    if mac_bin.is_file() and mac_prof.is_dir():
+        return mac_bin, mac_prof
+    linux_bin = Path(shutil.which("bambu-studio") or "/usr/bin/bambu-studio")
+    linux_prof = Path.home() / ".config/BambuStudio/system/BBL"
+    return linux_bin, linux_prof
+
+
+BAMBU_STUDIO_BIN, BBL_PROFILES_DIR = _detect_bambu_paths()
 
 DEFAULT_MACHINE = "Bambu Lab A1 0.4 nozzle"
 DEFAULT_OVERRIDES = {
@@ -109,6 +116,11 @@ def verify_3mf(path: Path) -> None:
     used_g = filaments[0].get("used_g", "?") if filaments else "?"
     used_m = filaments[0].get("used_m", "?") if filaments else "?"
 
+    bed_temp_key = (
+        "hot_plate_temp"
+        if proj.get("curr_bed_type") == "High Temp Plate"
+        else "textured_plate_temp"
+    )
     print(
         f"[OK] {path.name} ({path.stat().st_size / (1024 * 1024):.1f} MB)\n"
         f"     Printer:  {proj.get('printer_model')} | Bed: {proj.get('curr_bed_type')}\n"
@@ -116,7 +128,7 @@ def verify_3mf(path: Path) -> None:
         f"Walls: {proj.get('wall_loops')} | Infill: {proj.get('sparse_infill_density')} {proj.get('sparse_infill_pattern')}\n"
         f"     Filament: {proj.get('filament_settings_id', ['?'])[0]} (type={ftype}, "
         f"nozzle={proj.get('nozzle_temperature_initial_layer', ['?'])[0]}/{proj.get('nozzle_temperature', ['?'])[0]}°C, "
-        f"bed={proj.get('textured_plate_temp', ['?'])[0]}°C)\n"
+        f"bed={proj.get(bed_temp_key, ['?'])[0]}°C)\n"
         f"     Flags:    seam={proj.get('seam_position')} | ironing={proj.get('ironing_type')} | "
         f"support={proj.get('enable_support')} | brim={proj.get('brim_type')}\n"
         f"     Slice:    {len(objects)} object(s) | est={format_duration(meta.get('prediction', ''))} | "

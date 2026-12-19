@@ -1,11 +1,11 @@
 # CAD & 3D-Printing Project Rules (`cad-3d-prints`)
 
 ## 1. Printer & Material Defaults
-- **Printer:** Bambu Lab A1 (0.4 mm nozzle, Textured PEI Plate, `256 × 256 mm` bed).
+- **Printer:** Bambu Lab A1 (0.4 mm nozzle, **High Temp Plate (Smooth PEI)** — user's Textured PEI Plate broke — `256 × 256 mm` bed).
 - **Default Filament:** **PETG** (Bambu PETG HF for structural parts; **Bambu PETG Translucent** or **White PETG HF** for thin light-diffuser windows).
 - **PETG Print Guidance (include in every project README):**
   - Dry PETG (`65 °C` for `6–8 h`) before printing to keep small pilots and cord holes string-free.
-  - Apply a thin layer of glue stick on the Textured PEI Plate as a release agent, and cool the bed **below `40 °C`** before removing parts.
+  - Apply a thin layer of glue stick or Bambu Liquid Glue on the **High Temp Plate (Smooth PEI)** *(mandatory release agent for PETG on Smooth PEI)*, and cool the bed **below `40 °C`** before removing parts.
   - Keep **Ironing OFF** (ironing PETG causes nozzle blobs), use **Gyroid infill** for balanced rotational parts, and keep part cooling modest (`20–40%`).
   - Note `Quality › X-Y hole compensation = 0.1 mm` in Bambu Studio if PETG die-swell makes press/clearance holes snug.
 
@@ -15,19 +15,31 @@
 - **Project Layout:** Keep each project self-contained under `<project-name>/`:
   - `build_*.py` (parametric source scripts)
   - `*.step` / `*.stl` (verified exports + assembled `.step`)
-  - `preview_*.png` and assembly/wiring diagrams
+  - `*_A1_PETG.gcode.3mf` (pre-sliced Bambu Lab A1 plates via `tools/make_bambu_3mf.py` with `--set "curr_bed_type=High Temp Plate"`; on Arch Linux, `/usr/bin/bambu-studio` CLI segfaults in offscreen `glfwInit`, so slice on `Christoffers-MacBook-Pro` via `/on-snuffish-mac` and copy back)
+  - `preview_*.png` (Blender Cycles renders: `hero`, `top`, `bottom`, `exploded`)
+  - `visual_comparison.png` (**mandatory** side-by-side reference vs. final renders sheet)
+  - `circuit_wiring_map.png` / assembly diagrams
   - `README.md` (BOM, Bambu A1 PETG settings, assembly, parametric tuning)
   - `*_Manual.pdf` (generated from `README.md` via `tools/md_to_pdf.py`)
   - Add a row for every new project to the root `README.md` table.
 
-## 3. Mandatory Verification Gates
-Never declare a geometry or visual change complete without running both gates:
+## 3. Mandatory Verification Gates (Hard Completion Criteria)
+Never declare a geometry, redesign, or visual task complete until **all three gates** pass after the **final** CAD edit:
 1. **DFM & B-Rep Gate:**
-   - Run `gemcad_check_step(process="fdm")` on every exported `.step` (pass `min_wall_mm` explicitly when thin diffuser floors are intentional).
-   - Verify `0` colliding pairs and valid B-Rep on the assembled `.step`.
-2. **Visual Verification Gate:**
-   - Render `hero` and `top` views via `blender_studio_render` on the assembled `.step` and inspect both PNGs with `read_file` to verify geometry, symmetry, and proportions.
-   - Inspect every generated diagram or PDF with `read_file` before committing.
+   - Run `gemcad_check_step(process="fdm")` on every exported `.step` (pass `min_wall_mm` explicitly only when thin diffuser floors are intentional).
+   - Verify `0` colliding pairs, `mechanically_connected == True`, and valid B-Rep on the assembled `.step`.
+   - Run `tools/check_stls.py` on every exported `.stl`.
+2. **Mandatory Visual Comparison Gate (Unskippable):**
+   - Render `hero`, `top`, `bottom` (flipped upright so overhead studio lights illuminate it—never shoot through the floor), and `exploded` views via `blender_studio_render` on the final assembled `.step`, and inspect **every** PNG with `read_file`.
+   - Whenever modeling from a reference photo, product URL, sketch, or prior variant, generate an orientation-matched side-by-side comparison sheet saved inside the project as **`<project>/visual_comparison.png`** (reference image(s) alongside your `top`, `hero`, and `exploded`/`bottom` renders) and inspect it with `read_file`.
+   - Before approving geometry, explicitly audit all four visual checks against `visual_comparison.png`:
+     1. **Silhouette & Proportions:** Outer contour, rim/window ratios, and spoke/pod geometry match the reference.
+     2. **Symmetry Across Repeated Features:** Every repeated spoke, pod, medallion, notch, switch slot, and screw hole matches identically (catches in-place `.move()` bugs).
+     3. **Cleanliness & Orientation:** Zero stray boolean nicks, zero blank/black renders, and outer bevels/seams align cleanly.
+     4. **Iterate Until Exact:** If any discrepancy is visible, fix the CAD, re-export, re-run Gate 1, re-render, and regenerate + re-inspect `<project>/visual_comparison.png` before proceeding.
+   - Inspect every generated wiring/assembly diagram and every page of `*_Manual.pdf` with `read_file`.
+3. **Automated Project Gate Script:**
+   - Run `python3 tools/verify_project.py <project-name>` and require **exit 0 (`ALL MANDATORY GATES PASSED`)** before declaring work complete. This verifies that `visual_comparison.png`, Blender renders, STLs, pre-sliced `*.gcode.3mf` plates (non-empty `Metadata/plate_1.gcode`, fresher than `.stl`), and `*_Manual.pdf` all exist, are non-blank, and are fresher than the latest `.step` and `README.md` edits.
 
 ## 4. Diagrams & Documentation
 - **Exact Mechanical / Threading / Pinout Diagrams:** Use **programmatic vector scripts** (Python Pillow / SVG) so numbered steps, pointer lines, and strand/pin counts are exact.

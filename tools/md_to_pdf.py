@@ -5,10 +5,24 @@ import argparse
 import html
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 
-CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME_BIN = next(
+    (
+        p
+        for p in (
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            shutil.which("google-chrome-stable"),
+            shutil.which("google-chrome"),
+            shutil.which("chromium"),
+            shutil.which("chromium-browser"),
+        )
+        if p and os.path.isfile(p)
+    ),
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+)
 
 
 def inline_fmt(text: str) -> str:
