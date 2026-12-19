@@ -7,9 +7,11 @@ Enforces non-skippable completion criteria from AGENTS.md:
   3. Blender renders (hero + top, plus non-blank check) exist and are newer than STEPs.
   4. Side-by-side <project>/visual_comparison.png exists, is landscape & non-blank,
      and is newer than the final STEPs (mandatory visual comparison gate!).
-  5. Pre-sliced *.gcode.3mf plates exist, contain non-empty Metadata/plate_1.gcode,
+  5. High-res exploded assembly & wiring poster (<project>/assembly_wiring_diagram.png/.jpg)
+     exists, is non-blank, high-res (>=800x900), fresher than STEPs, and embedded in README.md.
+  6. Pre-sliced *.gcode.3mf plates exist, contain non-empty Metadata/plate_1.gcode,
      and are newer than the exported STLs.
-  6. Documentation (README.md, *_Manual.pdf newer than README.md, root README row) is present.
+  7. Documentation (README.md, *_Manual.pdf newer than README.md, root README row) is present.
 """
 
 import argparse
@@ -47,6 +49,11 @@ def main() -> int:
         "--no-gcode",
         action="store_true",
         help="Skip pre-sliced *.gcode.3mf check (only when the user explicitly opts out of slicing).",
+    )
+    parser.add_argument(
+        "--no-assembly-diagram",
+        action="store_true",
+        help="Skip assembly_wiring_diagram.png check ONLY for single-part prints with zero assembly/electronics.",
     )
     args = parser.parse_args()
 
@@ -154,7 +161,44 @@ def main() -> int:
             else:
                 notes.append(f"Visual comparison gate: PASS ({comp_png.name}, {w}x{h}, fresh vs .step)")
 
-    # 5. Pre-sliced Bambu Lab .gcode.3mf plates
+    # 5. MANDATORY EXPLODED ASSEMBLY & WIRING POSTER (<project>/assembly_wiring_diagram.png or .jpg)
+    if not args.no_assembly_diagram:
+        asm_diagrams = [
+            p for p in (proj / "assembly_wiring_diagram.png", proj / "assembly_wiring_diagram.jpg")
+            if p.exists()
+        ]
+        if not asm_diagrams:
+            failures.append(
+                "MANDATORY ASSEMBLY DIAGRAM MISSING: Expected "
+                "assembly_wiring_diagram.png (high-res exploded Blender Cycles render + "
+                "tools/assembly_diagram_kit.py vector callouts & insets). "
+                "Generate, embed in README.md, and inspect with read_file."
+            )
+        else:
+            asm_img = asm_diagrams[0]
+            ok_img, (w, h), std = is_image_non_blank(asm_img)
+            if not ok_img:
+                failures.append(
+                    f"{asm_img.name} appears blank ({w}x{h}, stddev={std:.2f})."
+                )
+            elif w < 800 or h < 900:
+                failures.append(
+                    f"{asm_img.name} resolution too low ({w}x{h}; expected at least 800x900)."
+                )
+            if newest_step_mtime and asm_img.stat().st_mtime + 2.0 < newest_step_mtime:
+                failures.append(
+                    f"STALE {asm_img.name} (older than newest .step) — "
+                    "re-render and re-composite after your latest geometry change."
+                )
+            readme_file = proj / "README.md"
+            if readme_file.exists() and asm_img.name not in readme_file.read_text(encoding="utf-8"):
+                failures.append(
+                    f"{asm_img.name} is not referenced in README.md — embed it and rebuild *_Manual.pdf."
+                )
+            else:
+                notes.append(f"Assembly diagram gate: PASS ({asm_img.name}, {w}x{h}, fresh vs .step, in README)")
+
+    # 6. Pre-sliced Bambu Lab .gcode.3mf plates
     if not args.no_gcode:
         gcode_files = sorted(proj.glob("*.gcode.3mf"))
         if not gcode_files:
@@ -185,7 +229,7 @@ def main() -> int:
             if valid_plates == len(gcode_files):
                 notes.append(f"Bambu G-code plates: PASS ({valid_plates} valid .gcode.3mf, fresh vs .stl)")
 
-    # 6. Documentation & Root README index
+    # 7. Documentation & Root README index
     readme = proj / "README.md"
     pdfs = sorted(proj.glob("*_Manual.pdf"))
     if not readme.exists():
