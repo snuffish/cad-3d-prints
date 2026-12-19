@@ -22,6 +22,7 @@ Three straight-flanked faceted diamond pods (`90°`, `210°`, `330°`) surround 
 | `handles_x4_ion_A1_PETG.gcode.3mf` | **Ready-to-print Plate 3B (4-Handle Buzzing Mode).** Pre-sliced for Bambu Lab A1 (`High Temp Plate`, `Bambu PETG HF`, `0.12mm Fine`, 4× cloned T2 handles, 4 walls, 25% Gyroid, `1h 00m`, `16.3 g`) |
 | `spinner_assembly_ion.step` | Combined 2-part B-Rep assembly (`Ø143.25 × 11.60 mm`, verified `0` collisions, mechanically connected, **`0.000 mm` COM radial offset**) |
 | `build_shell_bottom.py`, `build_shell_top.py`, `build_handle.py`, `build_assembly.py` | Parametric Build123d source scripts (all dimensions in mm at top of each script) |
+| `assembly_wiring_diagram.png` | High-res exploded assembly & wiring poster (real Cycles CAD render, wire-free 3-pod circuit callouts, X-Clip stack-up cross-section, and T2 cord-rigging inset) |
 | `circuit_wiring_map.png` | Ground-up wire-free 3-pod circuit schematic & physical bottom-shell cavity map |
 | `cord_rigging_guide.png` | Step-by-step visual guide for threading both 2-handle GloFX orbit leashes (Option A) and 4-handle buzzing loops (Option B) through the 4 hub holes and T2 handles |
 | `visual_comparison.png` | Orientation-matched visual verification gate comparing reference photos vs. final Blender renders |
@@ -72,6 +73,8 @@ Open any `.gcode.3mf` directly in Bambu Studio / Bambu Handy and send to the A1 
 ---
 
 ## 4. Ground-Up Wire-Free Electronics & Exploded Assembly
+
+![Exploded Assembly & Wiring Diagram](assembly_wiring_diagram.png)
 
 ![Wire-Free 3-Pod Circuit Schematic and Cavity Map](circuit_wiring_map.png)
 
