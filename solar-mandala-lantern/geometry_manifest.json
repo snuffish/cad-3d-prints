@@ -1,0 +1,78 @@
+{
+  "mandala_audit": {
+    "cutouts_per_sector": 23,
+    "total_cutouts": 184,
+    "open_area_fraction": 0.531,
+    "min_rib_mm": 1.68,
+    "worst_rib_pair": [
+      5,
+      8
+    ],
+    "bottom_solid_band_mm": 3.8,
+    "top_solid_band_mm": 1.32
+  },
+  "parts": {
+    "top_solar_lid": {
+      "bbox_mm": [
+        84.0,
+        84.0,
+        5.0
+      ],
+      "volume_cm3": 19.7,
+      "solid_mass_g": 25.0
+    },
+    "top_electronics_head": {
+      "bbox_mm": [
+        84.0,
+        84.0,
+        17.0
+      ],
+      "volume_cm3": 33.15,
+      "solid_mass_g": 42.1
+    },
+    "mandala_cage": {
+      "bbox_mm": [
+        79.0,
+        79.0,
+        79.6
+      ],
+      "volume_cm3": 16.92,
+      "solid_mass_g": 21.5
+    },
+    "weighted_base": {
+      "bbox_mm": [
+        84.0,
+        84.0,
+        6.8
+      ],
+      "volume_cm3": 10.47,
+      "solid_mass_g": 13.3
+    },
+    "fence_mount_clip": {
+      "bbox_mm": [
+        53.9,
+        54.8,
+        4.0
+      ],
+      "volume_cm3": 4.49,
+      "solid_mass_g": 5.7
+    }
+  },
+  "assembly": {
+    "bbox_mm": [
+      84.0,
+      84.0,
+      98.0
+    ],
+    "z_range_mm": [
+      0.0,
+      98.0
+    ],
+    "led_die_xyz_mm": [
+      0.0,
+      0.0,
+      78.0
+    ],
+    "total_volume_cm3": 84.73
+  }
+}
