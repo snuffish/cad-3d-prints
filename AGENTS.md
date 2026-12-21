@@ -15,7 +15,7 @@
 - **Project Layout:** Keep each project self-contained under `<project-name>/`:
   - `build_*.py` (parametric source scripts)
   - `*.step` / `*.stl` (verified exports + assembled `.step`)
-  - `*_A1_PETG.gcode.3mf` (pre-sliced Bambu Lab A1 plates via `tools/make_bambu_3mf.py` with `--set "curr_bed_type=High Temp Plate"`; on Arch Linux, `/usr/bin/bambu-studio` CLI segfaults in offscreen `glfwInit`, so slice on `Christoffers-MacBook-Pro` via `/on-snuffish-mac` and copy back)
+  - `*_A1_PETG.gcode.3mf` (pre-sliced Bambu Lab A1 plates via `tools/make_bambu_3mf.py` with `--set "curr_bed_type=High Temp Plate"`; on Arch Linux, `make_bambu_3mf.py` invokes `/opt/bambustudio-bin/AppRun` directly without `/usr/bin/bambu-studio`'s `GALLIUM_DRIVER=zink` wrapper so headless CLI slicing runs natively on this PC with zero segfaults)
   - `preview_*.png` (Blender Cycles renders: `hero`, `top`, `bottom`, `exploded`)
   - `visual_comparison.png` (**mandatory** side-by-side reference vs. final renders sheet)
   - `assembly_wiring_diagram.png` (**mandatory** high-res exploded assembly & wiring poster for every multi-part or electronics project: transparent Blender Cycles exploded render + exact 3D-to-2D projected vector callouts + cross-section/rigging inset(s))
@@ -45,8 +45,8 @@ Never declare a geometry, redesign, or visual task complete until **all three ga
 
 ## 4. Diagrams & Documentation
 - **Exploded Assembly & Wiring Posters (`assembly_wiring_diagram.png`):** Never use `image-generator` for labeled technical assembly diagrams (it garbles fonts and fabricates geometry/wires). Instead, use the two-stage CAD pipeline:
-  1. Render the real exported `.stl`/`.step` parts plus exact-coordinate 3D electronics, wires, and fasteners in headless **Blender Cycles** (`film_transparent=True`, clean studio lighting, generous vertical tier spacing) and export normalized `[0..1]` 2D anchors via `bpy_extras.object_utils.world_to_camera_view`.
-  2. Composite onto a `2000 × 2550` pure-white poster using **`tools/assembly_diagram_kit.py`** (crisp `NotoSans` typography, haloed non-crossing leader lines, dashed center explosion axis, and matching bottom stack-up / rigging insets).
+  1. Render the real exported `.stl`/`.step` parts plus exact-coordinate 3D electronics, wires, and fasteners in headless **Blender Cycles** (`film_transparent=True`, calm dark-neutral world + sculpted 3-point lighting, generous vertical tier spacing so projected top/bottom shell silhouettes never overlap). **Never render Clear/White PETG near-white on a white poster canvas** — use distinct contrasting frosted cool-silver (top shell) vs. glacier steel-blue (bottom shell) shaders with Cycles Ambient Occlusion so every pocket, wire conduit, and bevel reads sharply (enforced automatically by `verify_project.py`), and export normalized `[0..1]` 2D anchors via `bpy_extras.object_utils.world_to_camera_view`.
+  2. Composite onto a `2000 × 2550` pure-white poster using **`tools/assembly_diagram_kit.py`** (crisp `NotoSans` typography, haloed non-crossing leader lines, dashed center explosion axis + vertical drop-guides, and matching bottom stack-up / rigging insets).
 - **Exact Mechanical / Threading / Pinout Diagrams:** Use **programmatic vector scripts** (Python Pillow / SVG) so numbered steps, pointer lines, and strand/pin counts are exact.
 - **Conceptual Mood Boards Only:** Reserve `image-generator` strictly for early conceptual mood boards or non-labeled visual ideation, and verify every output visually with `read_file`.
 - **PDF Manual Generation:** Run `python3 tools/md_to_pdf.py <project>/README.md <project>/<Name>_Manual.pdf` (uses Chrome headless `--print-to-pdf` with A4 print styling and `7.0pt` monospace blocks so ASCII schematics do not clip).

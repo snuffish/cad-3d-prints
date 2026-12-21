@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -34,8 +35,19 @@ def _detect_bambu_paths() -> tuple[Path, Path]:
     mac_prof = Path("/Applications/BambuStudio.app/Contents/Resources/profiles/BBL")
     if mac_bin.is_file() and mac_prof.is_dir():
         return mac_bin, mac_prof
-    linux_bin = Path(shutil.which("bambu-studio") or "/usr/bin/bambu-studio")
+    # On Arch Linux (bambustudio-bin AUR), /usr/bin/bambu-studio wraps AppRun with
+    # GALLIUM_DRIVER=zink / MESA_LOADER_DRIVER_OVERRIDE=zink which causes SIGSEGV (-11)
+    # during headless CLI slicing; invoke AppRun directly with clean OpenGL env instead.
+    arch_apprun = Path("/opt/bambustudio-bin/AppRun")
+    if arch_apprun.is_file():
+        linux_bin = arch_apprun
+    else:
+        linux_bin = Path(shutil.which("bambu-studio") or "/usr/bin/bambu-studio")
     linux_prof = Path.home() / ".config/BambuStudio/system/BBL"
+    if not linux_prof.is_dir():
+        opt_prof = Path("/opt/bambustudio-bin/resources/profiles/BBL")
+        if opt_prof.is_dir():
+            linux_prof = opt_prof
     return linux_bin, linux_prof
 
 
@@ -215,7 +227,14 @@ def main() -> int:
             cmd.extend(["--clone-objects", str(args.copies)])
         cmd.append(str(args.input.resolve()))
 
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        clean_env = dict(os.environ)
+        for bad_var in (
+            "MESA_LOADER_DRIVER_OVERRIDE",
+            "GALLIUM_DRIVER",
+            "__EGL_VENDOR_LIBRARY_FILENAMES",
+        ):
+            clean_env.pop(bad_var, None)
+        res = subprocess.run(cmd, capture_output=True, text=True, env=clean_env)
         if res.returncode != 0:
             raise RuntimeError(
                 f"BambuStudio failed (exit {res.returncode}):\n{res.stdout}\n{res.stderr}"

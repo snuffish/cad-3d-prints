@@ -35,6 +35,36 @@ def is_image_non_blank(img_path: Path) -> tuple[bool, tuple[int, int], float]:
         return avg_std > 4.0, size, avg_std
 
 
+def check_poster_render_contrast(img_path: Path) -> tuple[bool, float, float]:
+    """Catch washed-out light/clear PETG 3D renders on white poster backgrounds.
+
+    Inspects non-white pixels (lum < 250) in the central 3D exploded-render zone
+    (x=26%..74%, y=10%..64%) so header/callout text and bottom insets don't mask
+    a ghostly, unreadable 3D render.
+    """
+    with Image.open(img_path) as im:
+        rgb = im.convert("RGB")
+        w, h = rgb.size
+        crop = rgb.crop((int(w * 0.26), int(h * 0.10), int(w * 0.74), int(h * 0.64)))
+        gray = crop.convert("L")
+        hist = gray.histogram()  # 256 bins
+        non_white = sum(hist[:250])
+        if non_white == 0:
+            return False, 255.0, 0.0
+        dark_count = sum(hist[:205])
+        frac_dark = dark_count / non_white
+        # Compute median luminance of non-white pixels
+        half = non_white / 2.0
+        acc = 0
+        med = 255.0
+        for lvl in range(250):
+            acc += hist[lvl]
+            if acc >= half:
+                med = float(lvl)
+                break
+        return (med <= 220.0 and frac_dark >= 0.25), med, frac_dark
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Enforce mandatory CAD, DFM-artifact, visual-comparison, and doc gates."
@@ -177,6 +207,7 @@ def main() -> int:
         else:
             asm_img = asm_diagrams[0]
             ok_img, (w, h), std = is_image_non_blank(asm_img)
+            ok_contrast, med_lum, frac_dark = check_poster_render_contrast(asm_img)
             if not ok_img:
                 failures.append(
                     f"{asm_img.name} appears blank ({w}x{h}, stddev={std:.2f})."
@@ -184,6 +215,13 @@ def main() -> int:
             elif w < 800 or h < 900:
                 failures.append(
                     f"{asm_img.name} resolution too low ({w}x{h}; expected at least 800x900)."
+                )
+            elif not ok_contrast:
+                failures.append(
+                    f"{asm_img.name} 3D render is washed out on white background "
+                    f"(central non-white median lum={med_lum:.1f}, frac<205={frac_dark:.2%}; "
+                    f"expected median<=220 and frac<205>=25%). Use contrasting silver/steel-blue "
+                    f"AO shell shaders and lower exposure."
                 )
             if newest_step_mtime and asm_img.stat().st_mtime + 2.0 < newest_step_mtime:
                 failures.append(
