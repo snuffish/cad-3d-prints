@@ -8,3 +8,5 @@ __pycache__/
 *_section*
 *_solid_*
 *.svg
+*.gcode
+result.json
