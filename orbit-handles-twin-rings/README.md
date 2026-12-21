@@ -13,10 +13,12 @@ Two anatomically canted (`±8°`) and staggered (`+2.5 mm` middle-finger MCP off
 
 | File | Purpose |
 |---|---|
-| `handles_pair_twin_rings.stl` | **Print ×1 (Matched Right + Left Pair).** Medium default (`US 9–10`: Index `21.0 × 22.8 mm`, Middle `22.0 × 23.8 mm`, `65.4 × 34.6 × 12.6 mm` each), arranged flat on `Z = 0` (`14 mm` spacing, `0` supports, debossed `R` / `L` bridge underside IDs) |
+| `handles_pair_twin_rings_A1_PETG.gcode.3mf` | **Ready-to-Print Plate 2 (Matched R+L Pair).** Pre-sliced for Bambu Lab A1 (`High Temp Plate`, `Bambu PETG HF`, `0.12mm Fine`, 5 walls, 25% Gyroid, Seam = Back, Ironing OFF, Supports OFF — **`50m` · `22.83 g`**) |
+| `sizing_gauge_twin_rings_A1_PETG.gcode.3mf` | **Ready-to-Print Plate 1 (Print First!).** Pre-sliced for Bambu Lab A1 (`High Temp Plate`, `Bambu PETG HF`, `0.16mm Optimal`, 4 walls, 20% Gyroid, Seam = Back, Ironing OFF, Supports OFF — **`36m` · `14.43 g`**) |
+| `handles_pair_twin_rings.stl` | Raw combined Right + Left Pair STL. Medium default (`US 9–10`: Index `21.0 × 22.8 mm`, Middle `22.0 × 23.8 mm`, `65.4 × 34.6 × 12.6 mm` each), arranged flat on `Z = 0` (`14 mm` spacing, `0` supports, debossed `R` / `L` bridge underside IDs) |
 | `handle_twin_rings_right.stl` / `.step` | Individual Right-hand Twin Finger-Ring (`9,971 mm³`, `4.4 mm` solid hoop walls, `38.5°` bottom chamfer, `R2.0 mm` top comfort fillet, Dual-Mode `42°` teardrop bridge, `0.12%` overhang) |
 | `handle_twin_rings_left.stl` / `.step` | Exact Y-Z mirrored Left-hand Twin Finger-Ring (`9,972 mm³`, `0.07%` overhang, debossed `L` underside ID) |
-| `sizing_gauge_twin_rings.stl` / `.step` | **Print First (~9–11 min, ~5 g PETG).** `145.5 × 40.8 × 4.2 mm` 5-hole progressive oval sizing card (`XS 18.5`, `S 19.5`, `M 21`, `L 22.5`, `XL 24`) + bonus `Ø4.2 mm` double-cord clearance test hole |
+| `sizing_gauge_twin_rings.stl` / `.step` | Raw 5-hole progressive oval sizing card (`145.5 × 40.8 × 4.2 mm`: `XS 18.5`, `S 19.5`, `M 21`, `L 22.5`, `XL 24`) + bonus `Ø4.2 mm` double-cord clearance test hole (`36m`, `14.43 g` PETG) |
 | `twin_rings_assembly.step` | Combined 2-part B-Rep verification assembly (`TwinRing_Right_M` + seated dual-strand orbit leash & dorsal stopper knot; `0` collisions, `mechanically_connected == True`, valid B-Rep) |
 | `build_handle_twin_rings.py`, `build_sizing_gauge.py`, `build_assembly.py` | Parametric Build123d source scripts (all finger widths, cant angle, stagger, and bore dimensions at top of each script) |
 | `assembly_wiring_diagram.png` | High-res exploded rigging & sizing poster (transparent Cycles render, `Y-Z` dual-mode bridge cutaway, `42°` teardrop roof proof, Method 1 & Method 2 rigging steps, XS–XL calibration table) |
@@ -45,16 +47,16 @@ Two anatomically canted (`±8°`) and staggered (`+2.5 mm` middle-finger MCP off
 3. **Keep Ironing OFF** (ironing PETG causes nozzle blobs), use **Gyroid infill**, and keep part cooling modest (`20–40%`).
 4. **100% Solid Concentric Hoop Strength:** Set **Wall loops = 5** (`0.4 mm` nozzle) on the Twin Finger-Rings so the `4.4 mm` ring bands print as continuous unbroken concentric PETG perimeters around each finger.
 5. **Velvety Inner-Bore Comfort:** Set **Seam position = Back** so the Z-seam lands on the outer dorsal wall and the inner finger loops feel silky-smooth right off the bed with zero sanding.
-6. **Fit Calibration (`X-Y hole compensation`):** Print `sizing_gauge_twin_rings.stl` first (~10 min). If your chosen oval size feels slightly tight over the knuckle due to PETG die-swell, set **Quality › X-Y hole compensation = `0.1 mm`** in Bambu Studio (or tune `INDEX_BORE_X` / `MIDDLE_BORE_X` directly in `build_handle_twin_rings.py`).
+6. **Fit Calibration (`X-Y hole compensation`):** Print `sizing_gauge_twin_rings_A1_PETG.gcode.3mf` first (`36m`, `14.43 g`). If your chosen oval size feels slightly tight over the knuckle due to PETG die-swell, set **Quality › X-Y hole compensation = `0.1 mm`** in Bambu Studio (or tune `INDEX_BORE_X` / `MIDDLE_BORE_X` directly in `build_handle_twin_rings.py`).
 
-### Recommended Bambu Lab A1 Slicing Settings (`High Temp Plate` · **Supports OFF**)
+### Pre-Sliced Bambu Lab A1 Plates (`High Temp Plate` · **Supports OFF**)
 
-| Plate | STL File | Qty | Process Preset | Filament (Nozzle / Bed) | Walls / Infill | Seam / Ironing / Support |
+| Plate | Pre-Sliced File | Qty | Process Preset | Filament (Nozzle / Bed) | Walls / Infill | Est. Time & Weight |
 |---|---|---:|---|---|---|---|
-| **1 (Test First)** | `sizing_gauge_twin_rings.stl` | 1 | `0.16mm Optimal @BBL A1` | `Bambu PETG HF` (`230/240 °C` / `70 °C`) | **4** / **20% Gyroid** | Back · Ironing OFF · Supports OFF |
-| **2 (Matched Pair)** | `handles_pair_twin_rings.stl` | 1 (L+R) | `0.12mm Fine @BBL A1` | `Bambu PETG HF` (`230/240 °C` / `70 °C`) | **5** / **25% Gyroid** | Back · Ironing OFF · Supports OFF |
+| **1 (Test First)** | `sizing_gauge_twin_rings_A1_PETG.gcode.3mf` | 1 | `0.16mm Optimal @BBL A1` | `Bambu PETG HF` (`230/240 °C` / `70 °C`) | **4** / **20% Gyroid** | **`36m`** · `14.43 g` |
+| **2 (Matched Pair)** | `handles_pair_twin_rings_A1_PETG.gcode.3mf` | 1 (L+R) | `0.12mm Fine @BBL A1` | `Bambu PETG HF` (`230/240 °C` / `70 °C`) | **5** / **25% Gyroid** | **`50m`** · `22.83 g` |
 
-*(Re-slice anytime into pre-sliced `.gcode.3mf` plates via `tools/make_bambu_3mf.py` with `--set "curr_bed_type=High Temp Plate"`.)*
+*(Both plates have **Seam = Back**, **Ironing OFF**, **Supports OFF**, and **Brim OFF**. Re-slice anytime via `tools/make_bambu_3mf.py` with `--set "curr_bed_type=High Temp Plate"`.)*
 
 ---
 

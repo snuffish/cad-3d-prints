@@ -28,6 +28,8 @@ By shrinking the diameter to a nimble **`Ø95.0 × 10.0 mm` closed aerodynamic s
 |---|---|
 | `shell_bottom_feather.stl` / `.step` | **Print ×1.** `Ø95.0 × 5.90 mm` bottom clamshell (`14.75 cm³`, `~18.7 g` solid PETG, `38.3°` outer aero bevel, `1.25 mm` hollow skin, stepped concentric registration lip, `2×` center-loaded CR2032 pockets with pry notches, `2×` radial 6 mm LED lower cradles, `2×` upright `SS12D00` switch pockets, flush `M3` hex nut pocket, `4×` diagonal chamfered `Ø3.2 mm` cord holes, `2×` underside `M2` countersinks, `0.23%` overhang, `0` supports) |
 | `shell_top_feather.stl` / `.step` | **Print ×1.** `Ø95.0 × 5.30 mm` top clamshell (`14.85 cm³`, `~18.9 g` solid PETG, matching `38.3°` aero bevel, `2×` integrated `+` **X-Clip** battery clamping ribs, `2×` flush chamfered stadium switch slots, captive `"Never Lose a Screw"` `M3` hub collar, `2×` blind `M2` pilots, `2×` alignment sockets, `0.17%` overhang, `0` supports) |
+| `shell_bottom_feather_A1_PETG.gcode.3mf` | **Pre-sliced Bambu Lab A1 plate** (`High Temp Plate`, `0.16mm Optimal`, 5 walls, 15% Gyroid, `Bambu PETG Translucent`, `58m` · `17.82 g`) |
+| `shell_top_feather_A1_PETG.gcode.3mf` | **Pre-sliced Bambu Lab A1 plate** (`High Temp Plate`, `0.16mm Optimal`, 5 walls, 15% Gyroid, `Bambu PETG Translucent`, `59m` · `17.93 g`) |
 | `spinner_assembly_feather.step` | Combined 2-part B-Rep verification assembly (`Ø95.0 × 10.0 mm`, `0` collisions, `mechanically_connected == True`, linear `+Z` lift-off verified, `0.0000 mm` COM radial offset) |
 | `build_shell_bottom.py`, `build_shell_top.py`, `build_assembly.py` | Parametric Build123d source scripts (all dimensions in mm at top of each script + automated exact B-Rep inertia audit) |
 | `assembly_wiring_diagram.png` | High-res exploded assembly & wiring poster (transparent Cycles render, `X-Z` X-Clip stack-up & `38.3°` aero discus cutaway, B-Rep physics table, assembly checklist) |
@@ -64,14 +66,14 @@ By shrinking the diameter to a nimble **`Ø95.0 × 10.0 mm` closed aerodynamic s
 4. **Solid Light-Pipe Hoop + Featherweight Weight:** Set **Wall loops = 5** (`0.4 mm` nozzle) and **15% Gyroid infill** — this prints the `3.3 mm` outer light-pipe hoop as **100% solid concentric Clear PETG** while keeping every interior boss light (`~17.5 g` per half, `~44 g` total assembled).
 5. **Fit Tuning:** Print `shell_bottom_feather.stl` first and test-fit a CR2032, 6 mm LED, `SS12D00` switch, and M3 hex nut. If PETG die-swell makes pockets snug, set **Quality › X-Y hole compensation = `0.1 mm`** in Bambu Studio.
 
-### Recommended Bambu Lab A1 Slicing Settings (`High Temp Plate` · **Supports OFF**)
+### Pre-Sliced Bambu Lab A1 Plates (`High Temp Plate` · **Supports OFF**)
 
-| Plate | STL File | Qty | Process Preset | Filament (Nozzle / Bed) | Walls / Infill | Seam / Ironing / Support |
+| Plate | Pre-Sliced `.gcode.3mf` (STL) | Qty | Process Preset | Filament (Nozzle / Bed) | Walls / Infill | Est. Time / Filament |
 |---|---|---:|---|---|---|---|
-| **1** | `shell_bottom_feather.stl` | 1 | `0.16mm Optimal @BBL A1` | `Bambu PETG Translucent` (`250/245 °C` / `70 °C`) | **5** / **15% Gyroid** | Back · Ironing OFF · Supports OFF |
-| **2** | `shell_top_feather.stl` | 1 | `0.16mm Optimal @BBL A1` | `Bambu PETG Translucent` (`250/245 °C` / `70 °C`) | **5** / **15% Gyroid** | Back · Ironing OFF · Supports OFF |
+| **1** | `shell_bottom_feather_A1_PETG.gcode.3mf` (`shell_bottom_feather.stl`) | 1 | `0.16mm Optimal @BBL A1` | `Bambu PETG Translucent` (`250/245 °C` / `70 °C`) | **5** / **15% Gyroid** | `58m` · `17.82 g` (`5.93 m`) |
+| **2** | `shell_top_feather_A1_PETG.gcode.3mf` (`shell_top_feather.stl`) | 1 | `0.16mm Optimal @BBL A1` | `Bambu PETG Translucent` (`250/245 °C` / `70 °C`) | **5** / **15% Gyroid** | `59m` · `17.93 g` (`5.96 m`) |
 
-*(Both shells can also be printed together on a single `256 × 256 mm` Bambu Lab A1 plate side by side in ~`1h 40m` total. Re-slice anytime into pre-sliced `.gcode.3mf` plates via `tools/make_bambu_3mf.py` with `--set "curr_bed_type=High Temp Plate"`.)*
+*(All plates use `seam=back`, `ironing=OFF`, `support=OFF`, `brim=OFF`, and `curr_bed_type=High Temp Plate`. Combined PETG across both shells is `35.75 g` / `~1h 57m`. Re-slice anytime via `tools/make_bambu_3mf.py` with `--set "curr_bed_type=High Temp Plate"`.)*
 
 ---
 
