@@ -1,0 +1,14 @@
+{
+  "printed_g": 11.24,
+  "all_up_g": 30.1,
+  "center_of_mass_mm": [
+    0.0,
+    0.36,
+    -9.84
+  ],
+  "inertia_g_mm2": {
+    "Ixx": 17308,
+    "Iyy": 19211,
+    "Izz": 12037
+  }
+}
