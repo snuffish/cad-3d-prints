@@ -59,3 +59,12 @@ Reuse these proven dimensions (mm) across future builds unless a part datasheet 
 - **M2 Self-Tapping Screw:** Clearance bore `Ø2.4`, head recess `Ø4.6 × 1.6` (with 45° self-supporting cone), thread pilot `Ø1.7`.
 - **PETG Fit & Diffusers:** Snap/registration lip clearance `0.15`, frosted light-diffuser floor `0.6`, cord holes `Ø3.0` (hub) / `Ø4.2` (handle, passes cord twice).
 
+
+## 6. Working in a Claude Cloud Session
+Sessions started from the Claude project run in a fresh Linux container, not on the user's PC.
+- **Setup:** Run `tools/setup_env.sh` once per session (needs `uv`), then use `.venv/bin/python` for every script. Run build scripts from the repo root, because some use root-relative paths.
+- **Exports:** The build scripts in `led-orbit-spinner`, `led-orbit-spinner-aero-tri` and `led-orbit-spinner-ion` only define `part`; they do not write files. New build scripts must call `export_step` / `export_stl` themselves, with paths relative to `__file__`.
+- **Renders:** `blender_studio_render` is not available. Render with Blender Cycles through the `bpy` module.
+- **B-Rep gate:** `gemcad_check_step` is not available. Check validity and part-to-part collisions with Build123d (`is_valid`, volume of pairwise intersections), and state that the full DFM check still has to run on the user's PC.
+- **Slicing:** Bambu Studio is not available, so `*.gcode.3mf` plates must be sliced on the user's PC with `tools/make_bambu_3mf.py`. Never commit new geometry alongside old plates without saying that they are stale.
+- **`verify_project.py`:** Freshness checks compare file times, which `git clone` resets. A pass on a fresh clone does not prove that renders or plates match the current geometry.

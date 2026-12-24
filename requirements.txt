@@ -1,0 +1,8 @@
+# CAD toolchain for build_*.py, tools/*.py and headless Blender renders (Python 3.13)
+build123d==0.15.0
+trimesh==5.2.6
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
+pillow==13.0.0
+bpy==5.3.1
