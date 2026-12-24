@@ -55,7 +55,7 @@ BAMBU_STUDIO_BIN, BBL_PROFILES_DIR = _detect_bambu_paths()
 
 DEFAULT_MACHINE = "Bambu Lab A1 0.4 nozzle"
 DEFAULT_OVERRIDES = {
-    "curr_bed_type": "Textured PEI Plate",
+    "curr_bed_type": "High Temp Plate",
     "ironing_type": "no ironing",
     "enable_support": "0",
     "brim_type": "no_brim",
