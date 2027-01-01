@@ -1,0 +1,13 @@
+Designator,Qty,Value,Footprint,MPN,Manufacturer,Notes
+U1,1,ATtiny1614-SSNR,SOIC-14_3.9x8.7mm_P1.27mm,ATTINY1614-SSNR,Microchip,16KB Flash / 256B EEPROM / 25kHz TCA0 PWM / <1uA sleep
+U2,1,MCP1703AT-3302E/CB,SOT-23,MCP1703AT-3302E/CB,Microchip,3.3V 250mA LDO (max 16V Vin / 2uA Iq)
+C1,1,1uF 16V X7R,C_0603_1608Metric,CL10B105KO8NNNC,Samsung,LDO input bypass on VBAT
+C2,1,10uF 10V X5R,C_0603_1608Metric,CL10A106KP8NNNC,Samsung,LDO output + strobe pulse buffer on +3V3
+C3,1,100nF 16V X7R,C_0603_1608Metric,CL10B104KB8NNNC,Samsung,MCU decoupling cap
+R1,1,82 ohm 1%,R_0603_1608Metric,RC0603FR-0782RL,Yageo,Red LED cathode resistor (~16 mA @ 3.3V)
+R2,1,22 ohm 1%,R_0603_1608Metric,RC0603FR-0722RL,Yageo,Green LED cathode resistor (~18 mA @ 3.3V)
+R3,1,22 ohm 1%,R_0603_1608Metric,RC0603FR-0722RL,Yageo,Blue LED cathode resistor (~18 mA @ 3.3V)
+SW1,1,PTS810,SW_SPST_PTS810,PTS810 SJM 250 SMTR LFS,C&K,Low-profile 4.2x3.2mm tactile switch (2.5N)
+D1,1,5mm Clear RGB CA,LED_D5.0mm-4_RGB,5mm Clear RGB Common-Anode,Generic / Kingbright,Hand-solder bent 90 deg forward (Pin 2 longest = +3V3)
+BT1,1,2x CR1616 (6V),BatteryHolder_Keystone_3012_2xCR1616,3012,Keystone Electronics,Bottom-side 16mm x 3.2mm SMD retainer (holds 2x CR1616 stacked)
+J1,1,UPDI (DNP),UPDI_Pads_1x03_P2.54mm,DNP (PCB pads),N/A,Exposed 2.54mm SMD pads for UPDI flashing (3V3/GND/UPDI)
